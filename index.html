@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO RPG - Duelo Mágico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Mago do Bot -->
+    <img id="bot-avatar" class="avatar" src="https://api.dicebear.com/8.x/pixel-art/svg?seed=Necromancer" alt="Mago Inimigo">
+
+    <!-- Seu Mago -->
+    <img id="player-avatar" class="avatar" src="https://api.dicebear.com/8.x/pixel-art/svg?seed=Wizard" alt="Seu Personagem">
+
+    <div id="bot-area">
+        <h2>Mago Sombrio (Bot)</h2>
+        <div class="hp-container">
+            <div id="bot-hp-bar" class="hp-bar"></div>
+            <span id="bot-hp-text" class="hp-text">50 / 50 HP</span>
+        </div>
+        <div id="bot-hand"></div>
+    </div>
+
+    <div id="center-area">
+        <div id="draw-pile" class="card back" onclick="drawCardPlayer()">
+            <span>COMPRAR</span>
+        </div>
+        <div id="discard-pile" class="card">
+            <!-- Carta do topo -->
+        </div>
+    </div>
+
+    <div>
+        <div id="status-msg">Sua vez! Escolha seu ataque.</div>
+        <div class="hp-container">
+            <div id="player-hp-bar" class="hp-bar"></div>
+            <span id="player-hp-text" class="hp-text">50 / 50 HP</span>
+        </div>
+        <div id="player-area"></div>
+    </div>
+
+    <div id="game-over-modal" class="hidden">
+        <div class="modal-content">
+            <h1 id="winner-msg">Mensagem</h1>
+            <button onclick="restartGame()">Nova Batalha</button>
+            <!-- BOTÃO DA .38 (Só aparece na derrota) -->
+            <button id="btn-38" class="hidden" onclick="shoot38()" style="background-color: #2f3542; margin-left: 10px; border: 1px solid #747d8c;">Sacar a .38 🔫</button>
+        </div>
+    </div>
+
+    <script src="server.js"></script>
+</body>
+</html>
